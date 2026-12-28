@@ -296,7 +296,7 @@ defmodule Bamboo.Test do
     if Enum.empty?(delivered_emails()) do
       flunk_no_emails_received()
     else
-      flunk("""
+      """
       There were no matching emails.
 
       No emails matched:
@@ -306,12 +306,12 @@ defmodule Bamboo.Test do
       Delivered emails:
 
       #{delivered_emails_as_list()}
-      """)
+      """
     end
   end
 
   defp flunk_no_emails_received do
-    flunk("""
+    """
     There were 0 emails delivered to this process.
 
     If you expected an email to be sent, try these ideas:
@@ -322,7 +322,7 @@ defmodule Bamboo.Test do
     to work across processes: use Bamboo.Test, shared: :true
     4) If you are writing an acceptance test through a headless browser, use
     shared mode as described in option 3.
-    """)
+    """
   end
 
   defp flunk_attributes_do_not_match(params_given, params_received) do
@@ -384,7 +384,7 @@ defmodule Bamboo.Test do
   """
   def assert_no_emails_delivered(opts \\ []) do
     receive do
-      {:delivered_email, email} -> flunk_with_unexpected_email(email)
+      {:delivered_email, email} -> flunk(flunk_with_unexpected_email(email))
     after
       refute_timeout(opts) -> true
     end
@@ -396,13 +396,13 @@ defmodule Bamboo.Test do
   end
 
   defp flunk_with_unexpected_email(email) do
-    flunk("""
+    """
     Unexpectedly delivered an email when expected none to be delivered.
 
     Delivered email:
 
       #{inspect(email)}
-    """)
+    """
   end
 
   @doc """
@@ -425,20 +425,20 @@ defmodule Bamboo.Test do
     email = normalize_for_testing(email)
 
     receive do
-      {:delivered_email, ^email} -> flunk_with_unexpected_matching_email(email)
+      {:delivered_email, ^email} -> flunk(flunk_with_unexpected_matching_email(email))
     after
       refute_timeout(opts) -> true
     end
   end
 
   defp flunk_with_unexpected_matching_email(email) do
-    flunk("""
+    """
     Unexpectedly delivered a matching email.
 
     Matched email that was delivered:
 
       #{inspect(email)}
-    """)
+    """
   end
 
   @doc false
