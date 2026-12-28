@@ -196,7 +196,22 @@ defmodule Bamboo.MailgunAdapter do
 
   defp prepare_recipient({nil, address}), do: address
   defp prepare_recipient({"", address}), do: address
-  defp prepare_recipient({name, address}), do: "#{name} <#{address}>"
+  defp prepare_recipient({name, address}), do: "#{quote_display_name(to_string(name))} <#{address}>"
+
+  # Mailgun parses address fields as comma separated lists, so a display name containing
+  # RFC 5322 special or control characters must be sent as a quoted string.
+  defp quote_display_name(name) do
+    if name =~ ~r/[()<>\[\]:;@\\,."\x00-\x1f\x7f]/ do
+      escaped =
+        name
+        |> String.replace(~r/[\x00-\x1f\x7f]+/, " ")
+        |> String.replace(~r/["\\]/, "\\\\\\0")
+
+      ~s("#{escaped}")
+    else
+      name
+    end
+  end
 
   defp put_subject(body, %Email{subject: subject}), do: Map.put(body, :subject, subject)
 
