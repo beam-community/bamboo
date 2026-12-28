@@ -264,6 +264,36 @@ defmodule Bamboo.MailgunAdapterTest do
     assert params["bcc"] == "BCC <bcc@bar.com>"
   end
 
+  test "deliver/2 quotes display names containing special characters" do
+    email =
+      new_email(
+        from: {"Bar, Inc.", "from@bar.com"},
+        to: [{"Doe, Jane", "to@bar.com"}, {"<other@foo.com>, To", "to2@bar.com"}],
+        cc: [{~S(C" <other@foo.com>, "C), "cc@bar.com"}, {"C\\", "cc2@bar.com"}],
+        bcc: [{"B\r\nCC", "bcc@bar.com"}, {"Zoë O'Neil", "bcc2@bar.com"}]
+      )
+
+    MailgunAdapter.deliver(email, @config)
+
+    assert_receive {:fake_mailgun, %{params: params}}
+    assert params["from"] == ~S("Bar, Inc." <from@bar.com>)
+    assert params["to"] == ~S("Doe, Jane" <to@bar.com>,"<other@foo.com>, To" <to2@bar.com>)
+    assert params["cc"] == ~S("C\" <other@foo.com>, \"C" <cc@bar.com>,"C\\" <cc2@bar.com>)
+    assert params["bcc"] == ~S("B CC" <bcc@bar.com>,Zoë O'Neil <bcc2@bar.com>)
+  end
+
+  test "deliver/2 quotes display names when the email has attachments" do
+    email =
+      [from: "from@foo.com", to: {"Doe, Jane", "to@bar.com"}]
+      |> new_email()
+      |> Email.put_attachment(Path.join(__DIR__, "../../../support/attachment.txt"))
+
+    MailgunAdapter.deliver(email, @config)
+
+    assert_receive {:fake_mailgun, %{params: params}}
+    assert params["to"] == ~S("Doe, Jane" <to@bar.com>)
+  end
+
   test "deliver/2 correctly formats reply-to" do
     email =
       [from: "from@foo.com", subject: "My Subject", text_body: "TEXT BODY", html_body: "HTML BODY"]
