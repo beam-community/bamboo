@@ -7,6 +7,14 @@ complete changelog, see the git history for each version via the version links.
 
 [hex package page]: https://hex.pm/packages/bamboo
 
+## [2.5.2](https://github.com/beam-community/bamboo/compare/v2.5.1...v2.5.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* Quote display names in the Mailgun adapter ([#789](https://github.com/beam-community/bamboo/issues/789)) ([90e6ee9](https://github.com/beam-community/bamboo/commit/90e6ee9d0cf6c05c308e3cebed1877531d78b75e))
+* Resolve Elixir 1.20 type warnings in Bamboo.Test ([#788](https://github.com/beam-community/bamboo/issues/788)) ([fe5f6d6](https://github.com/beam-community/bamboo/commit/fe5f6d68505d595d679250ead88fefc70c383a91))
+
 ## [2.5.1](https://github.com/beam-community/bamboo/compare/v2.5.0...v2.5.1) (2026-10-30)
 
 
