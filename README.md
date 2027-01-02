@@ -405,6 +405,7 @@ add a new adapter to the list.
 
 - `Bamboo.LocalAdapter` - Ships with Bamboo. Stores email in memory. Great for local development.
 - `Bamboo.MailgunAdapter` - Ships with Bamboo. Thanks to [@princemaple].
+- `Bamboo.MailKiteAdapter` - Ships with Bamboo.
 - `Bamboo.MandrillAdapter` - Ships with Bamboo.
 - `Bamboo.SendGridAdapter` - Ships with Bamboo.
 - `Bamboo.TestAdapter` - Ships with Bamboo. Use in your test environment.
